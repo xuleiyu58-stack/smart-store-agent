@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-store-agent"
+version = "0.1.0"
+description = "Smart Store Agent (智店通) - FastAPI + LangGraph HITL + Chroma RAG + Redis + SQLAlchemy Backend"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "pydantic>=2.9,<3.0",
+    "sqlalchemy>=2.0,<3.0",
+    "pymysql>=1.1,<2.0",
+    "cryptography>=43.0,<46.0",
+    "redis>=5.2,<6.0",
+    "chromadb>=0.6,<2.0",
+    "langgraph>=0.3,<2.0",
+    "langgraph-checkpoint-sqlite>=2.0,<4.0",
+    "openai>=1.58,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "httpx>=0.28,<1.0",
+    "mcp>=1.6,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9.0",
+    "pytest-asyncio>=0.25,<2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = ["--basetemp=.pytest-tmp", "-v"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

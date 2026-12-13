@@ -1,0 +1,40 @@
+# Dependencies & Builds
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python & Backend (for upcoming stages)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.pytest-tmp/
+*.egg-info/
+backend/dist/
+backend/build/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+backend/data/
+chroma_data/
+
+# Environment & Secrets (NEVER commit real API keys)
+.env
+.env.local
+.env.*.local
+!.env.example
+!frontend/.env.example
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
